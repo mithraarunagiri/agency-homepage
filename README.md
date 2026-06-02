@@ -1,36 +1,111 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NovaForge Agency Homepage
+
+A premium, internship-ready **Design Agency Homepage** built with Next.js 15, TypeScript, Tailwind CSS, and Framer Motion.
+
+## Why this submission stands out
+
+- Purposeful visual hierarchy inspired by Stripe/Linear aesthetics while maintaining a unique identity.
+- Reusable, data-driven architecture (`types` + `data` + modular section components).
+- Interview-friendly engineering choices: accessibility, performance, motion restraint, clean state management.
+- Fully responsive design with premium details: sticky nav, active section highlight, dark mode, custom cursor, and back-to-top CTA.
+
+## Tech Stack
+
+- Next.js 15 (App Router)
+- TypeScript
+- Tailwind CSS v4
+- Framer Motion
+- Lucide React
+- Next/Image + Next/Link
+
+## Folder Structure
+
+```text
+src/
+ ├─ app/
+ │   ├─ globals.css
+ │   ├─ layout.tsx
+ │   └─ page.tsx
+ ├─ components/
+ │   ├─ navbar/
+ │   ├─ hero/
+ │   ├─ services/
+ │   ├─ portfolio/
+ │   ├─ contact/
+ │   ├─ footer/
+ │   └─ ui/
+ ├─ data/
+ ├─ lib/
+ └─ types/
+```
+
+## Design System Decisions (Interview Defense)
+
+1. **Typography**: `Inter` for body readability + `Space Grotesk` for premium display contrast.
+2. **Color Strategy**: Brand gradient built from `#6366F1`, `#8B5CF6`, `#06B6D4` with Slate neutrals for high contrast.
+3. **Spacing & Rhythm**: Consistent section padding (`py-20`) and max-width container (`max-w-6xl`) to keep scanning effortless.
+4. **Motion Philosophy**: Subtle reveal + hover motion to improve perceived quality without harming usability.
+5. **Glassmorphism**: Reserved for service cards and overlays to keep premium feel without visual clutter.
+
+## Features Implemented
+
+- Hero with dual CTAs, premium radial background, and scroll indicator
+- Services section (4 glassmorphism cards + iconography)
+- Portfolio grid (6 projects, optimized with `next/image`, hover overlays)
+- Contact form (frontend validation, loading, success, and error states)
+- Sticky responsive navbar + mobile hamburger menu
+- Dark/Light mode toggle (localStorage persistence)
+- Smooth scrolling + active navigation highlight
+- Framer Motion reveal and interaction animations
+- Lightweight custom cursor for fine pointers
+- Back-to-top floating action button
+- SEO metadata + Open Graph configuration
+- Accessible semantic markup, focus states, and keyboard-friendly controls
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### EmailJS Contact Setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The contact form sends emails from the frontend using EmailJS.
 
-## Learn More
+1. In EmailJS, create an Email Service (already set as `service_g50deuu` in code).
+2. Create an Email Template and copy its template ID.
+3. Copy your EmailJS public key.
+4. Create `.env.local` in the project root:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=template_xxxxxxx
+NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=xxxxxxxxxxxx
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Template variables used by the form:
+- `from_name`
+- `from_email`
+- `message`
+- `submitted_at`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deployment (Vercel)
 
-## Deploy on Vercel
+1. Push this project to GitHub.
+2. Go to [Vercel](https://vercel.com/new).
+3. Import the repository.
+4. Keep default settings:
+   - Framework Preset: Next.js
+   - Build Command: `npm run build`
+   - Output: `.next`
+5. Click **Deploy**.
+6. Update `metadata.openGraph.url` in `src/app/layout.tsx` with your final deployed URL.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Performance & Accessibility Notes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Uses `next/image` with responsive `sizes` to reduce unnecessary bytes.
+- Motion enters only when sections come into view.
+- Interactive controls include clear `aria-label`s and visible focus states.
+- Dark mode and light mode both maintain readable color contrast.
